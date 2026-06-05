@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Stackly Bank | Customer Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/customer.css">
+</head>
+<body>
+  <div class="dashboard">
+    <button class="hamburger" id="hamburgerBtn">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="logo-area">
+        <div class="mini-logo">S</div>
+        <span>Stackly Bank</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="404.html"><i class="fas fa-home"></i> Dashboard</a>
+        <a href="404.html"><i class="fas fa-coins"></i> Deposits</a>
+        <a href="404.html"><i class="fas fa-credit-card"></i> Cards</a>
+        <a href="404.html"><i class="fas fa-user"></i> Profile</a>
+      </nav>
+      <button id="customerLogoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-bar">
+        <div class="greeting">
+          <h2>Hello, <span id="customerNameDisplay">Customer</span> ✨</h2>
+          <p>Your financial snapshot</p>
+        </div>
+        <i class="fas fa-bell"></i>
+      </header>
+      
+      <div class="balance-card">
+        <div class="balance-left">
+          <p>Available Balance</p>
+          <h1>$12,458.75</h1>
+          <small>Account: **** 4521</small>
+        </div>
+        <div class="balance-icon">
+          <i class="fas fa-wallet"></i>
+        </div>
+      </div>
+
+      <div class="fd-section">
+        <div class="fd-card">
+          <i class="fas fa-chart-simple"></i>
+          <h3>Fixed Deposit</h3>
+          <p class="fd-amount">$50,000</p>
+          <p>7.2% p.a. | Maturity: Dec 2027</p>
+          <a href="404.html" class="fd-link">View details →</a>
+        </div>
+        <div class="fd-card">
+          <i class="fas fa-sack-dollar"></i>
+          <h3>Recurring Deposit</h3>
+          <p class="fd-amount">$12,000</p>
+          <p>6.8% p.a. | Monthly $500</p>
+          <a href="404.html" class="fd-link">Manage →</a>
+        </div>
+      </div>
+
+      <!-- NEW: Transactions list for customer -->
+      <div class="transactions-section">
+        <h3>Recent Transactions <a href="404.html">View all →</a></h3>
+        <div class="transaction-list">
+          <div class="transaction-item">
+            <div><i class="fas fa-arrow-up"></i> Sent to Michael</div>
+            <div class="amount negative">-$240.00</div>
+            <div class="date">Today, 10:32 AM</div>
+          </div>
+          <div class="transaction-item">
+            <div><i class="fas fa-arrow-down"></i> Received from Sarah</div>
+            <div class="amount positive">+$1,200.00</div>
+            <div class="date">Yesterday</div>
+          </div>
+          <div class="transaction-item">
+            <div><i class="fas fa-shopping-cart"></i> Online Payment - Amazon</div>
+            <div class="amount negative">-$89.99</div>
+            <div class="date">Jan 12, 2025</div>
+          </div>
+          <div class="transaction-item">
+            <div><i class="fas fa-arrow-down"></i> Salary Credit</div>
+            <div class="amount positive">+$4,250.00</div>
+            <div class="date">Jan 10, 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="other-stuff">
+        <h3>Quick Actions <a href="404.html">See all</a></h3>
+        <div class="action-grid">
+          <div class="action-item"><i class="fas fa-arrow-right"></i> Transfer</div>
+          <div class="action-item"><i class="fas fa-file-invoice"></i> Bill Pay</div>
+          <div class="action-item"><i class="fas fa-chart-line"></i> Investments</div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/customer.js"></script>
+</body>
+</html>

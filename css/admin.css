@@ -1,0 +1,353 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f4f8fe;
+  color: #1f2e3a;
+}
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Hamburger button - hidden on desktop, right side on mobile */
+.hamburger {
+  display: none;
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1001;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 40px;
+  padding: 0.7rem 1rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #1e3c72;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+  transition: all 0.2s;
+}
+
+.hamburger:hover {
+  background: #eef3fc;
+  transform: scale(0.98);
+}
+
+/* Sidebar - improved spacing */
+.sidebar {
+  width: 280px;
+  background: white;
+  border-right: 1px solid #e2e8f0;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  z-index: 1000;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e3c72;
+  padding-left: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.mini-logo {
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.8rem;
+  color: white;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0.75rem 1.2rem;
+  border-radius: 40px;
+  color: #2c445e;
+  text-decoration: none;
+  transition: 0.2s;
+  font-weight: 500;
+}
+
+.sidebar-nav a i {
+  width: 24px;
+  font-size: 1.1rem;
+}
+
+.sidebar-nav a:hover {
+  background: #eef3fc;
+  color: #1e3c72;
+}
+
+/* Cool logout button */
+.logout-btn {
+  background: linear-gradient(95deg, #fff1f0, #ffe4e2);
+  border: 1px solid #fcd4d0;
+  color: #c2410c;
+  padding: 0.85rem;
+  border-radius: 40px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: auto;
+  font-size: 0.95rem;
+}
+
+.logout-btn:hover {
+  background: linear-gradient(95deg, #ffe0dc, #ffcdc7);
+  border-color: #f97316;
+  color: #9a3412;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(193, 65, 12, 0.1);
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-x: auto;
+}
+
+/* Top bar, stats, charts - same as before but keep responsive */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.greeting h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.greeting h2 span {
+  color: #1e3c72;
+  text-transform: capitalize;
+}
+
+.header-actions i {
+  font-size: 1.3rem;
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 28px;
+  padding: 1.5rem;
+  transition: 0.2s;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+  border: 1px solid #eef2f6;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 22px rgba(0,0,0,0.05);
+}
+
+.stat-card i {
+  font-size: 2rem;
+  color: #1e3c72;
+  margin-bottom: 0.8rem;
+}
+
+.stat-card h3 {
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #4b6b8f;
+}
+
+.stat-card p {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.8rem;
+  margin-bottom: 2rem;
+}
+
+.chart-card {
+  background: white;
+  border-radius: 32px;
+  padding: 1.2rem;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.02);
+  border: 1px solid #eef2f8;
+}
+
+.chart-card h3 {
+  margin-bottom: 1rem;
+  font-weight: 600;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.recent-activity {
+  background: white;
+  border-radius: 32px;
+  padding: 1.5rem;
+  border: 1px solid #eef2f8;
+}
+
+.recent-activity h3 {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.recent-activity a {
+  color: #1e3c72;
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+
+.activity-item {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #e9edf2;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: auto;
+    height: 100%;
+    width: 280px;
+    transform: translateX(100%);
+    box-shadow: -2px 0 12px rgba(0,0,0,0.08);
+    border-right: none;
+    border-left: 1px solid #e2e8f0;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    padding: 1rem;
+    width: 100%;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .greeting h2 {
+    font-size: 1.4rem;
+  }
+}
+
+
+/* Sidebar - fixed/sticky on desktop */
+.sidebar {
+  width: 280px;
+  background: white;
+  border-right: 1px solid #e2e8f0;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+/* Ensure main content scrolls independently */
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  height: 100vh;
+}
+
+/* On mobile, sidebar becomes fixed drawer (already from previous code) */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: auto;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    height: 100%;
+    border-left: 1px solid #e2e8f0;
+    border-right: none;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .main-content {
+    height: auto;
+    overflow-y: visible;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
